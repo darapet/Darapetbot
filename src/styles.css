@@ -173,3 +173,96 @@ body{overflow-x:hidden}
 @keyframes darapet-plasma-flow{to{transform:rotate(335deg)}}
 @keyframes darapet-twinkle{from{opacity:.28;transform:scale(.7)}to{opacity:1;transform:scale(1.35)}}
 @media(max-width:600px){.orb-stage{width:min(90vw,410px);height:min(90vw,410px)}}
+
+
+/* DARAPET AI — flowing rainbow halo and colour-shifting hologram */
+.orb-stage{
+  filter:drop-shadow(0 0 24px #3daeff88) drop-shadow(0 0 65px #765bff66) drop-shadow(0 0 125px #27dff044);
+}
+.orb-stage:before{
+  inset:-2%;
+  background:
+    radial-gradient(circle,transparent 43%,#63dfff12 49%,#8c68ff30 56%,#ff70d41c 62%,#62eaff12 68%,transparent 76%),
+    conic-gradient(from 0deg,transparent 0 9%,#54eaff55 14%,#8b6cff70 23%,#ff70ce55 32%,transparent 41% 57%,#62ffdc55 66%,#64a7ff70 76%,transparent 88%);
+  filter:blur(22px);
+  animation:darapet-rainbow-bloom 12s linear infinite, darapet-halo 5s ease-in-out infinite;
+}
+.orb-stage:after{
+  inset:7%;
+  border:2px solid transparent;
+  background:linear-gradient(#071128,#071128) padding-box,
+    conic-gradient(from 0deg,#65efff,#8275ff,#f08bff,#63f2d4,#65efff) border-box;
+  opacity:.66;
+  box-shadow:0 0 24px #66caff44,inset 0 0 26px #8b79ff22;
+  transform:rotateX(68deg) rotate(-20deg);
+  animation:darapet-colour-orbit 13s linear infinite;
+}
+.orb-stage .orb-aura{
+  width:94%;height:94%;
+  background:
+    radial-gradient(circle,transparent 35%,#65dfff08 43%,#5dbaff24 52%,#916cff30 59%,#f17bdf1b 66%,transparent 76%),
+    conic-gradient(from 30deg,transparent 0 10%,#48eaff55 17%,#7c6bff66 27%,#ed76d755 38%,transparent 48% 62%,#53f4d755 73%,#5c9dff66 84%,transparent 94%);
+  filter:blur(24px) saturate(1.45);
+  animation:darapet-rainbow-bloom 16s linear infinite, aura 4s ease-in-out infinite;
+}
+.orb-stage .orb-core{
+  width:53%;height:53%;
+  background:
+    radial-gradient(ellipse at 31% 21%,#fff 0%,#efffff 3%,#b8f6ff 9%,transparent 23%),
+    radial-gradient(ellipse at 72% 74%,#e29aff 0%,#8067f5 19%,transparent 48%),
+    radial-gradient(ellipse at 26% 72%,#63ffe7 0%,#3189ec 30%,transparent 57%),
+    conic-gradient(from 25deg,#254b9e,#377fd2,#35c9d0,#7059d9,#a64fc5,#3159b6,#254b9e);
+  background-blend-mode:screen,screen,screen,normal;
+  box-shadow:inset 9px 11px 23px #ffffffb0,inset -23px -27px 42px #080d43bd,
+    inset 0 0 30px #b5f5ff88,0 0 24px #b8f5ff,0 0 58px #55baff,
+    0 0 105px #a46bff99,0 0 165px #568dff66;
+  animation:darapet-core-drift 6s ease-in-out infinite, darapet-core-colour 18s linear infinite;
+}
+.orb-stage .orb-core:after{
+  inset:-8% -30%;
+  background:conic-gradient(from 0deg,transparent 0 9%,#8dfaffc9 15%,#8f83ffc9 22%,#ff9be6a8 30%,transparent 39% 57%,#6effdba8 67%,#79aaffc9 78%,transparent 89%);
+  filter:blur(9px);
+  opacity:.85;
+  animation:darapet-plasma-flow 10s linear infinite, darapet-spectrum 9s linear infinite;
+}
+.orb-stage .orb-ring{opacity:.62;border-width:1px}
+.orb-stage .ring-one{
+  width:72%;height:72%;
+  border-color:#77edffb8;
+  box-shadow:0 0 12px #55dfffaa,0 0 30px #8b72ff66;
+  animation:darapet-colour-orbit 10s linear infinite;
+}
+.orb-stage .ring-two{
+  width:91%;height:53%;
+  opacity:.72;
+  border-color:#d39bffad;
+  box-shadow:0 0 16px #b277ff77,0 0 30px #fa79d944;
+  animation:premium-orbit-reverse 15s linear infinite, darapet-spectrum 8s linear infinite;
+}
+.orb-stage .ring-three{
+  width:99%;height:99%;
+  opacity:.42;
+  border-color:#7cecff88;
+  box-shadow:0 0 18px #56cfff66;
+  animation:darapet-colour-orbit 23s linear infinite reverse;
+}
+.orb-stage .orb-spark{
+  background:#fff;
+  box-shadow:0 0 9px 3px #7deeff,0 0 22px 7px #9b73ff99;
+  animation:darapet-twinkle 2.2s ease-in-out infinite alternate, darapet-spectrum 7s linear infinite;
+}
+.orb-listening .orb-stage .orb-aura{
+  background:radial-gradient(circle,transparent 38%,#54fff02a 49%,#35f1d866 59%,#61dfff35 69%,transparent 78%);
+  filter:blur(26px) saturate(1.7);
+}
+.orb-listening .orb-stage:after{animation-duration:4s;border-color:#7effe9}
+.orb-thinking .orb-stage .orb-aura{animation-duration:4s,1.2s}
+.orb-speaking .orb-stage .orb-aura{animation-duration:5s,.65s}
+.orb-speaking .orb-stage .orb-core{animation:darapet-core-drift .65s ease-in-out infinite alternate,darapet-core-colour 5s linear infinite}
+@keyframes darapet-rainbow-bloom{to{transform:rotate(360deg)}}
+@keyframes darapet-colour-orbit{to{transform:rotateX(68deg) rotate(340deg)}}
+@keyframes darapet-core-colour{0%{filter:hue-rotate(0deg) saturate(1.08)}50%{filter:hue-rotate(180deg) saturate(1.3)}100%{filter:hue-rotate(360deg) saturate(1.08)}}
+@keyframes darapet-spectrum{0%{filter:hue-rotate(0deg)}100%{filter:hue-rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){
+  .orb-stage:before,.orb-stage:after,.orb-stage .orb-aura,.orb-stage .orb-core,.orb-stage .orb-ring,.orb-stage .orb-spark{animation:none!important}
+}
