@@ -65,7 +65,7 @@ export default function App() {
     const history = [...messages, userMessage];
     setMessages(history);
     try {
-      const result = await requestAssistantReply(history.map(m => ({ role: m.role, content: m.text })));
+      const result = await requestAssistantReply(history.slice(-12).map(m => ({ role: m.role, content: m.text })));
       const answer = result || "Your message has been saved on this device, but my AI brain is not connected yet. Connect the secure DARAPET AI service to enable live answers.";
       setMessages(prev => [...prev, { id: Date.now() + 1, role: "assistant", text: answer }]);
       setLastReply(answer);
