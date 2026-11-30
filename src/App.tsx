@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import { requestAssistantReply } from "./lib/ai";
 import {
   AudioLines, Bot, BrainCircuit, Check, ChevronDown, CircleHelp, Command,
   FileText, Globe2, Headphones, Image as ImageIcon, Languages, Menu,
@@ -106,22 +107,38 @@ function App() {
     try { recognition.start(); setListening(true); } catch { notify("Voice input could not start."); }
   }
 
-  function replyTo(text: string) {
+  async function replyTo(text: string) {
     const clean = text.trim();
     if (!clean) return;
+
     const userMessage: Message = { id: Date.now(), role: "user", text: clean, time: "Now" };
-    setMessages(prev => [...prev, userMessage]);
+    const history = [...messages, userMessage];
+    setMessages(history);
     setInput("");
     setView("chat");
-    const lower = clean.toLowerCase();
-    let answer = "I have your request. My conversation interface is ready, but the AI provider connection is not configured yet. We'll connect a real provider in the next development stage.";
-    if (lower.includes("hello") || lower.includes("hi darapet") || lower === "hi") answer = "Hello! I'm here. What shall we explore together?";
-    else if (lower.includes("sing") || lower.includes("music")) answer = "Let's open Music Studio. We can design original songs and melodies there. Live AI singing will need a suitable voice-generation engine.";
-    else if (lower.includes("yoruba") || lower.includes("translate")) answer = "I can help plan the translation workflow. Reliable Yoruba speech and translation will depend on the language engine we connect.";
-    else if (lower.includes("study")) answer = "Let's organise your study session. Tell me the subject and the time you want to begin.";
-    else if (lower.includes("image") || lower.includes("picture")) answer = "Open Vision Studio to choose an image. Image understanding will become active when we connect a vision-capable AI provider.";
-    const assistantMessage: Message = { id: Date.now() + 1, role: "assistant", text: answer, time: "Now" };
-    window.setTimeout(() => setMessages(prev => [...prev, assistantMessage]), 420);
+
+    try {
+      const reply = await requestAssistantReply(
+        history.map(message => ({ role: message.role, content: message.text }))
+      );
+      const answer = reply || "Your message is saved locally. The secure DARAPET AI service is not connected yet, so I can't generate a live AI answer at the moment.";
+      const assistantMessage: Message = {
+        id: Date.now() + 1,
+        role: "assistant",
+        text: answer,
+        time: "Now"
+      };
+      setMessages(prev => [...prev, assistantMessage]);
+    } catch (error) {
+      const detail = error instanceof Error ? error.message : "Unknown connection error";
+      const assistantMessage: Message = {
+        id: Date.now() + 1,
+        role: "assistant",
+        text: `I couldn't reach the DARAPET AI service. ${detail}`,
+        time: "Now"
+      };
+      setMessages(prev => [...prev, assistantMessage]);
+    }
   }
 
   function changeView(next: View) {
