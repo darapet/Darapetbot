@@ -16,9 +16,9 @@ A Cloudflare Worker backend is included in `worker/index.js`, configured by `wra
 - Only the configured browser origins are allowed by CORS.
 - The frontend sends the latest 12 conversation messages to control request size.
 
-**The backend code is committed but is not deployed yet.** Live AI replies will remain unavailable until the Worker is deployed and the GitHub Actions variable `VITE_DARAPET_AI_ENDPOINT` is configured.
+**The AI backend is deployed.** The live endpoint is configured through the GitHub Actions variable `VITE_DARAPET_AI_ENDPOINT`. Workers AI usage is account-metered; check the current plan/allocation and pricing before regular use. The Worker uses rate limiting for `POST /api/chat`; CORS alone is not authentication.
 
-Follow [worker/DEPLOY.md](worker/DEPLOY.md) to deploy and connect it. Workers AI usage is account-metered; check the current plan/allocation and pricing before regular use. Configure Cloudflare rate limiting for `POST /api/chat` before making the endpoint public. CORS alone is not authentication.
+See [worker/DEPLOY.md](worker/DEPLOY.md) for backend deployment and maintenance.
 
 ## Requirements
 
@@ -45,14 +45,9 @@ From the repository root, follow [worker/DEPLOY.md](worker/DEPLOY.md). Do not co
 
 ## Android
 
-The project uses Capacitor. Add/sync the Android platform when ready:
+The project uses Capacitor. Android app-opening actions are implemented for explicit, allowlisted commands. The native Android platform still needs to be generated and configured locally. Follow [ANDROID_DEVICE_ACTIONS.md](ANDROID_DEVICE_ACTIONS.md) for the exact setup, manifest declarations, sync and Android Studio steps.
 
-```bash
-npx cap add android
-npx cap sync android
-```
-
-Android SDK/build tools are required to compile an APK.
+Android SDK/build tools are required to compile and install an APK.
 
 ## Privacy and capability status
 
