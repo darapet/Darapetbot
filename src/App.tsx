@@ -104,7 +104,6 @@ export default function App() {
       setInput(transcript);
       const last = event.results[event.results.length - 1];
       if (last?.isFinal && transcript.trim()) {
-        setState("thinking");
         void sendMessage(transcript);
       }
     };
