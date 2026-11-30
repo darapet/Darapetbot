@@ -2,44 +2,34 @@
 
 A voice-first personal assistant prototype built with React, TypeScript, Vite and Capacitor.
 
-## Current milestone: 0.1.0 — polished interface foundation
+## Current milestone
 
-Included:
-- Responsive dark navy / electric blue / violet interface.
-- CSS holographic orb with idle, listening and speaking visual states.
-- Home dashboard, conversation workspace, Music Studio, Vision workspace, Document Studio and Settings.
-- Browser speech recognition where supported and browser text-to-speech.
-- Local conversation history using browser storage.
-- Provider-neutral chat client that calls an optional same-origin secure backend endpoint (`VITE_DARAPET_AI_ENDPOINT`).
-- GitHub Actions workflow for TypeScript and production-build checks.
-- Mobile navigation and responsive layouts.
+The web interface uses a full-screen holographic orb. Browser speech recognition and text-to-speech are used where supported. Conversation history is stored locally in the browser.
 
-Not connected yet:
-- A deployed secure AI backend and configured model/provider.
-- Background wake-word service.
-- Native Android floating overlay.
-- Native offline speech recognition and Yoruba language model.
-- Live music generation/singing.
-- Image understanding and document export engines.
+## AI brain (Phase 2)
 
-The interface deliberately labels these capabilities honestly rather than pretending they are active.
+A Cloudflare Worker backend is included in `worker/index.js`, configured by `wrangler.jsonc`.
+
+- Model inference runs through a server-side Cloudflare Workers AI binding.
+- The browser sends chat messages to the Worker; it never receives a model/provider secret.
+- The Worker validates message roles and sizes and returns a simple `{ "reply": "..." }` response.
+- Only the configured browser origins are allowed by CORS.
+- The frontend sends the latest 12 conversation messages to control request size.
+
+**The backend code is committed but is not deployed yet.** Live AI replies will remain unavailable until the Worker is deployed and the GitHub Actions variable `VITE_DARAPET_AI_ENDPOINT` is configured.
+
+Follow [worker/DEPLOY.md](worker/DEPLOY.md) to deploy and connect it. Workers AI usage is account-metered; check the current plan/allocation and pricing before regular use. Configure Cloudflare rate limiting for `POST /api/chat` before making the endpoint public. CORS alone is not authentication.
 
 ## Requirements
 
-- Node.js 20 or later recommended.
-- npm.
+- Node.js 20 or later and npm.
 - Android SDK / Gradle for APK compilation.
-- Android device for physical testing.
+- A Cloudflare account with Workers AI enabled to deploy the AI backend.
 
-## Install dependencies
+## Install and run the web interface
 
 ```bash
 npm install
-```
-
-## Run the web interface
-
-```bash
 npm run dev
 ```
 
@@ -49,15 +39,24 @@ npm run dev
 npm run build
 ```
 
-## Add Android platform
+## Deploy the AI Worker
+
+From the repository root, follow [worker/DEPLOY.md](worker/DEPLOY.md). Do not commit `.env.local` or provider secrets.
+
+## Android
+
+The project uses Capacitor. Add/sync the Android platform when ready:
 
 ```bash
 npx cap add android
 npx cap sync android
 ```
 
-The Android project can be compiled with the Android SDK and Gradle without installing the full Android Studio IDE, but the SDK/build tools are still required.
+Android SDK/build tools are required to compile an APK.
 
-## Privacy
+## Privacy and capability status
 
-The current prototype stores conversation history locally in the browser. The chat client is prepared to call a same-origin `/api/chat` endpoint, but no backend is deployed yet, so live AI replies are not active. The Vision file picker does not upload selected files. Do not add API secrets to frontend code. Provider credentials must be handled through a secure backend or an appropriate on-device integration.
+- Chat history currently stays in browser local storage.
+- The Worker receives only the conversation messages needed to answer the request.
+- Background wake-word detection, native Android overlay, offline speech recognition, image understanding and document export are not implemented yet.
+- Never place private provider keys in frontend code or any `VITE_*` variable.
