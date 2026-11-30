@@ -185,7 +185,7 @@ body{overflow-x:hidden}
     radial-gradient(circle,transparent 43%,#63dfff12 49%,#8c68ff30 56%,#ff70d41c 62%,#62eaff12 68%,transparent 76%),
     conic-gradient(from 0deg,transparent 0 9%,#54eaff55 14%,#8b6cff70 23%,#ff70ce55 32%,transparent 41% 57%,#62ffdc55 66%,#64a7ff70 76%,transparent 88%);
   filter:blur(22px);
-  animation:darapet-rainbow-bloom 12s linear infinite, darapet-halo 5s ease-in-out infinite;
+  animation:darapet-rainbow-bloom 12s linear infinite;
 }
 .orb-stage:after{
   inset:7%;
@@ -203,7 +203,7 @@ body{overflow-x:hidden}
     radial-gradient(circle,transparent 35%,#65dfff08 43%,#5dbaff24 52%,#916cff30 59%,#f17bdf1b 66%,transparent 76%),
     conic-gradient(from 30deg,transparent 0 10%,#48eaff55 17%,#7c6bff66 27%,#ed76d755 38%,transparent 48% 62%,#53f4d755 73%,#5c9dff66 84%,transparent 94%);
   filter:blur(24px) saturate(1.45);
-  animation:darapet-rainbow-bloom 16s linear infinite, aura 4s ease-in-out infinite;
+  animation:darapet-rainbow-bloom 16s linear infinite;
 }
 .orb-stage .orb-core{
   width:53%;height:53%;
@@ -259,7 +259,7 @@ body{overflow-x:hidden}
 .orb-thinking .orb-stage .orb-aura{animation-duration:4s,1.2s}
 .orb-speaking .orb-stage .orb-aura{animation-duration:5s,.65s}
 .orb-speaking .orb-stage .orb-core{animation:darapet-core-drift .65s ease-in-out infinite alternate,darapet-core-colour 5s linear infinite}
-@keyframes darapet-rainbow-bloom{to{transform:rotate(360deg)}}
+@keyframes darapet-rainbow-bloom{0%{transform:rotate(0deg) scale(.94);opacity:.72}50%{transform:rotate(180deg) scale(1.08);opacity:1}100%{transform:rotate(360deg) scale(.94);opacity:.72}}
 @keyframes darapet-colour-orbit{to{transform:rotateX(68deg) rotate(340deg)}}
 @keyframes darapet-core-colour{0%{filter:hue-rotate(0deg) saturate(1.08)}50%{filter:hue-rotate(180deg) saturate(1.3)}100%{filter:hue-rotate(360deg) saturate(1.08)}}
 @keyframes darapet-spectrum{0%{filter:hue-rotate(0deg)}100%{filter:hue-rotate(360deg)}}
