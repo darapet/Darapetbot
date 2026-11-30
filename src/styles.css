@@ -81,3 +81,31 @@ body{overflow-x:hidden}
 .orb-speaking .orb-core{animation:corefloat .42s ease-in-out infinite alternate;box-shadow:inset -15px -18px 28px #080b35,inset 8px 8px 20px #efffffcc,0 0 35px #b7a1ff,0 0 90px #7b6bffdd,0 0 150px #5d8eff88}
 @media(max-width:600px){.orb-topline{top:18px;left:18px}.orb-experience{min-height:100dvh;padding:70px 0 65px}.orb-stage{width:min(88vw,390px);height:min(88vw,390px)}.orb-heading{margin-bottom:0}.orb-reply{font-size:12px;min-height:55px;margin:12px auto 16px}.orb-footer{bottom:14px;font-size:7px}.orb-hint{font-size:7px}}
 @media(prefers-reduced-motion:reduce){.orb-only-app *{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+
+/* DARAPET AI — premium luminous glass core */
+.orb-stage{width:min(78vw,470px);height:min(78vw,470px);filter:drop-shadow(0 0 32px #4d91ff55) drop-shadow(0 0 90px #6858ff35);isolation:isolate}
+.orb-stage:before{inset:7%;background:radial-gradient(ellipse at 50% 50%,#8ddcff20 0%,#657bff18 30%,#9a68ff10 48%,transparent 70%),conic-gradient(from 0deg,transparent 0 18%,#86dfff16 25%,transparent 34% 58%,#a48aff18 68%,transparent 80%);filter:blur(20px);animation:premium-aura 8s ease-in-out infinite}
+.orb-stage:after{inset:13%;border:1px solid #a8d9ff22;border-left-color:#a6a1ff66;border-right-color:#75e8ff66;box-shadow:0 0 22px #6aaaff1e,inset 0 0 30px #8bcaff12;transform:rotateX(72deg) rotate(-24deg);animation:premium-orbit 24s linear infinite}
+.orb-stage .orb-core{width:54%;height:54%;overflow:visible;background:radial-gradient(ellipse at 33% 23%,#fff 0%,#e6fdff 3%,#a9f1ff 9%,transparent 23%),radial-gradient(ellipse at 68% 73%,#a18cff 0%,#6258ed 20%,transparent 48%),radial-gradient(ellipse at 34% 70%,#43c7ed 0%,#2766c9 27%,transparent 56%),radial-gradient(circle at 50% 45%,#7bafff 0%,#334da9 43%,#101b51 73%,#050b24 100%);border:1px solid #c5f4ff9c;box-shadow:inset 10px 12px 22px #ffffff8c,inset -23px -27px 42px #080d3fbd,inset 0 0 26px #a7eaff75,0 0 18px #baf4ff,0 0 48px #54b8ff,0 0 95px #6867ffad,0 0 155px #5b7dff59;animation:premium-float 6s ease-in-out infinite}
+.orb-stage .orb-core:before{inset:5%;border:1px solid #e1fcff9c;box-shadow:inset 0 0 24px #b6edff75,0 0 15px #b8f4ff85;background:linear-gradient(145deg,#ffffff12,transparent 42%,#91aaff18 75%,transparent)}
+.orb-stage .orb-core:after{inset:12% -3%;border-radius:50%;background:conic-gradient(from 40deg,transparent 0 12%,#a6f4ff9c 18%,#8f8aff88 24%,transparent 34% 55%,#72eaff88 64%,transparent 76% 100%);filter:blur(7px);opacity:.72;transform:rotate(-25deg);animation:premium-plasma 9s linear infinite}
+.orb-stage .orb-glint{width:34%;height:17%;top:13%;left:19%;filter:blur(7px);opacity:.95}
+.orb-stage .orb-core-inner{inset:16%;border:1px solid #d7faff4d;box-shadow:0 0 24px #9beaff55,inset 0 0 18px #b1eaff38}
+.orb-stage .orb-ring{opacity:.24;border-color:#a7dfff65;box-shadow:0 0 16px #69bdff55}
+.orb-stage .ring-one{width:70%;height:70%;border-width:1px;animation:premium-orbit 13s linear infinite}
+.orb-stage .ring-two{width:92%;height:49%;border-color:#b7a4ff66;animation:premium-orbit-reverse 17s linear infinite}
+.orb-stage .ring-three{width:98%;height:98%;border-color:#8adfff35;animation:premium-orbit 27s linear infinite}
+.orb-stage .orb-spark{width:4px;height:4px;background:#e8ffff;box-shadow:0 0 8px 3px #76dfff,0 0 20px 6px #687dff88;animation:premium-twinkle 2.8s ease-in-out infinite alternate}
+.orb-stage .spark-two{animation-delay:.8s}.orb-stage .spark-three{animation-delay:1.5s}
+.orb-listening .orb-core{border-color:#c9fffb;box-shadow:inset 10px 12px 22px #ffffff8c,inset -23px -27px 42px #052f46bd,0 0 25px #9bfff5,0 0 70px #41e7e0,0 0 150px #31d6df8c}
+.orb-listening .orb-stage:before{filter:blur(24px);background:radial-gradient(circle,#70fff044,#46dce52a 42%,transparent 72%)}
+.orb-thinking .orb-core:after{opacity:1;animation-duration:2.4s}
+.orb-speaking .orb-core{animation:premium-float .75s ease-in-out infinite alternate}
+.orb-speaking .orb-stage:before{animation-duration:1.2s}
+@keyframes premium-aura{0%,100%{transform:scale(.91) rotate(0);opacity:.65}50%{transform:scale(1.08) rotate(35deg);opacity:1}}
+@keyframes premium-orbit{to{transform:rotateX(72deg) rotate(336deg)}}
+@keyframes premium-orbit-reverse{to{transform:rotateX(67deg) rotate(-330deg)}}
+@keyframes premium-float{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-7px) scale(1.025)}}
+@keyframes premium-plasma{to{transform:rotate(335deg)}}
+@keyframes premium-twinkle{from{opacity:.3;transform:scale(.7)}to{opacity:1;transform:scale(1.35)}}
+@media(max-width:600px){.orb-stage{width:min(90vw,410px);height:min(90vw,410px)}}
