@@ -18,5 +18,7 @@ jobs:
           node-version: 20
       - name: Install dependencies
         run: npm install
+      - name: Check Worker JavaScript syntax
+        run: node --check worker/index.js
       - name: Type-check and build
         run: npm run build
