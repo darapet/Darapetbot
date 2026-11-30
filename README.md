@@ -10,10 +10,12 @@ Included:
 - Home dashboard, conversation workspace, Music Studio, Vision workspace, Document Studio and Settings.
 - Browser speech recognition where supported and browser text-to-speech.
 - Local conversation history using browser storage.
+- Provider-neutral chat client that calls an optional same-origin secure backend endpoint (`VITE_DARAPET_AI_ENDPOINT`).
+- GitHub Actions workflow for TypeScript and production-build checks.
 - Mobile navigation and responsive layouts.
 
 Not connected yet:
-- A real AI model/provider.
+- A deployed secure AI backend and configured model/provider.
 - Background wake-word service.
 - Native Android floating overlay.
 - Native offline speech recognition and Yoruba language model.
@@ -58,4 +60,4 @@ The Android project can be compiled with the Android SDK and Gradle without inst
 
 ## Privacy
 
-The current prototype stores conversation history locally in the browser. No AI provider is connected and the Vision file picker does not upload selected files. Do not add API secrets to frontend code. Provider credentials must be handled through a secure backend or an appropriate on-device integration.
+The current prototype stores conversation history locally in the browser. The chat client is prepared to call a same-origin `/api/chat` endpoint, but no backend is deployed yet, so live AI replies are not active. The Vision file picker does not upload selected files. Do not add API secrets to frontend code. Provider credentials must be handled through a secure backend or an appropriate on-device integration.
