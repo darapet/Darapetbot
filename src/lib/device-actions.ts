@@ -28,7 +28,7 @@ export type DeviceActionResult =
 
 function getRequestedApp(message: string): AppTarget | null {
   const match = message.trim().match(
-    /^(?:(?:can|could|would)\\s+you\\s+)?(?:please\\s+)?(?:open|launch|start|go\\s+to)\\s+(?:the\\s+)?(whatsapp|phone|dialer|settings|android\\s+settings|calendar|google\\s+calendar)(?:\\s+app)?(?:\\s+for\\s+me)?[.!? ]*$/i
+    /^(?:(?:can|could|would)\s+you\s+)?(?:please\s+)?(?:open|launch|start|go\s+to)\s+(?:the\s+)?(whatsapp|phone|dialer|settings|android\s+settings|calendar|google\s+calendar)(?:\s+app)?(?:\s+for\s+me)?[.!? ]*$/i
   );
   if (!match) return null;
   return APP_TARGETS[match[1].toLowerCase()] ?? null;
